@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HoneyTrace | Security Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <span class="brand-icon">H</span>
+        <h2>HoneyTrace</h2>
+    </div>
+
+    <p class="menu-label">MONITORING</p>
+
+    <nav>
+        <a href="#" class="nav-item active">◈ Dashboard</a>
+        <a href="#analytics" class="nav-item">▥ Attack Analytics</a>
+        <a href="#threats" class="nav-item">⚠ Threat Intelligence</a>
+        <a href="#events" class="nav-item">▤ Event Logs</a>
+        <a href="#sessions" class="nav-item">◎ Sessions</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        All systems operational
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Security Overview</h1>
+            <p>Monitor activity across your deception network.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Events</p>
+            <h2 id="total-events">--</h2>
+            <span>Recorded security events</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Sessions Observed</p>
+            <h2 id="total-sessions">--</h2>
+            <span>Distinct session IDs</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Threats Detected</p>
+            <h2 id="total-threats">--</h2>
+            <span>Flagged suspicious activity</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Unique IP Addresses</p>
+            <h2 id="unique-ips">--</h2>
+            <span>Observed source addresses</span>
+        </div>
+
+    </section>
+
+
+    <!-- ATTACK ANALYTICS -->
+
+    <section class="analytics-section" id="analytics">
+
+        <div class="section-heading">
+            <div>
+                <h2>Attack Analytics</h2>
+                <p>Visual analysis of detected security threats.</p>
+            </div>
+
+            <span class="live-label">DATABASE CONNECTED</span>
+        </div>
+
+
+        <!-- ATTACK TRENDS -->
+
+        <div class="panel trend-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Attack Trends</h2>
+                    <p class="chart-description">
+                        Detected attacks over time
+                    </p>
+                </div>
+
+                <select id="trend-period" class="period-select">
+                    <option value="7d">Last 7 Days</option>
+                    <option value="30d">Last 30 Days</option>
+                    <option value="all">All Time</option>
+                </select>
+
+            </div>
+
+            <div class="chart-container trend-chart">
+                <canvas id="attack-trend-chart"></canvas>
+            </div>
+
+            <div class="chart-summary">
+                Total attacks in selected period:
+                <strong id="trend-total">--</strong>
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY AND SEVERITY -->
+
+        <div class="analytics-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Attack Categories</h2>
+                        <p class="chart-description">
+                            Distribution by attack type
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chart-container doughnut-chart">
+                    <canvas id="category-chart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Severity Distribution</h2>
+                        <p class="chart-description">
+                            Threats grouped by severity
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chart-container severity-chart">
+                    <canvas id="severity-chart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN PANELS -->
+
+    <section class="content-grid">
+
+        <div class="panel" id="threats">
+
+            <div class="panel-header">
+                <h2>Threat Intelligence</h2>
+                <span class="live-label">LIVE DATA</span>
+            </div>
+
+            <div id="threat-list" class="threat-list">
+                Loading threats...
+            </div>
+
+        </div>
+
+
+        <div class="panel" id="sessions">
+
+            <div class="panel-header">
+                <h2>System Information</h2>
+            </div>
+
+            <div class="system-info">
+
+                <div>
+                    <span>SSH Honeypot</span>
+                    <strong>PORT 2222</strong>
+                </div>
+
+                <div>
+                    <span>HTTP Decoy</span>
+                    <strong>PORT 8080</strong>
+                </div>
+
+                <div>
+                    <span>Database Decoy</span>
+                    <strong>PORT 3307</strong>
+                </div>
+
+                <div>
+                    <span>Detection Engine</span>
+                    <strong class="online">ACTIVE</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS TABLE -->
+
+    <section class="panel events-panel" id="events">
+
+        <div class="panel-header">
+            <h2>Recent Security Events</h2>
+            <span class="live-label">AUTO REFRESH</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Event ID</th>
+                        <th>Event Type</th>
+                        <th>Source IP</th>
+                        <th>Service</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+
+                <tbody id="event-table">
+                    <tr>
+                        <td colspan="5">Loading events...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        HoneyTrace Security Platform · Deception Network Monitoring
+    </footer>
+
+</main>
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+
+<script src="/static/dashboard.js?v=3"></script>
+
+</body>
+</html>
