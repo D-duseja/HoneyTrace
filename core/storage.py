@@ -71,3 +71,5 @@ def get_recent_events(limit=100):
         """, (limit,))
 
         return [dict(row) for row in cursor.fetchall()]
+
+        

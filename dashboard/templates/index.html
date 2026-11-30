@@ -1,13 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>HoneyTrace | Security Dashboard</title>
 
-    <link rel="stylesheet" href="/static/style.css?v=3">
+    <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 
 <body>
@@ -25,6 +26,7 @@
         <a href="#" class="nav-item active">◈ Dashboard</a>
         <a href="#analytics" class="nav-item">▥ Attack Analytics</a>
         <a href="#threats" class="nav-item">⚠ Threat Intelligence</a>
+        <a href="#database" class="nav-item">▤ Database Activity</a>
         <a href="#events" class="nav-item">▤ Event Logs</a>
         <a href="#sessions" class="nav-item">◎ Sessions</a>
     </nav>
@@ -38,6 +40,8 @@
 
 
 <main class="main-content">
+
+    <!-- HEADER -->
 
     <header class="topbar">
 
@@ -90,12 +94,14 @@
     <section class="analytics-section" id="analytics">
 
         <div class="section-heading">
+
             <div>
                 <h2>Attack Analytics</h2>
                 <p>Visual analysis of detected security threats.</p>
             </div>
 
             <span class="live-label">DATABASE CONNECTED</span>
+
         </div>
 
 
@@ -176,7 +182,7 @@
     </section>
 
 
-    <!-- MAIN PANELS -->
+    <!-- THREAT INTELLIGENCE AND SYSTEM INFO -->
 
     <section class="content-grid">
 
@@ -229,7 +235,90 @@
     </section>
 
 
-    <!-- EVENTS TABLE -->
+    <!-- DATABASE DECOY ACTIVITY -->
+
+    <section class="panel events-panel" id="database">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Database Decoy Activity</h2>
+                <p class="chart-description">
+                    Connections and authentication activity on port 3307
+                </p>
+            </div>
+
+            <span class="live-label">LIVE MONITORING</span>
+
+        </div>
+
+
+        <!-- DATABASE STATISTICS -->
+
+        <div class="stats-grid database-stats">
+
+            <div class="stat-card">
+                <p>Database Events</p>
+                <h2 id="db-total-events">--</h2>
+                <span>Total recorded DB events</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Connections</p>
+                <h2 id="db-connections">--</h2>
+                <span>Connection attempts</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Authentication</p>
+                <h2 id="db-auth-attempts">--</h2>
+                <span>Authentication attempts</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Suspicious Activity</p>
+                <h2 id="db-suspicious">--</h2>
+                <span>Flagged database events</span>
+            </div>
+
+        </div>
+
+
+        <!-- DATABASE EVENTS TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Event ID</th>
+                        <th>Event Type</th>
+                        <th>Source IP</th>
+                        <th>Session ID</th>
+                        <th>Timestamp</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody id="database-event-table">
+
+                    <tr>
+                        <td colspan="6">
+                            Loading database events...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ALL SECURITY EVENTS -->
 
     <section class="panel events-panel" id="events">
 
@@ -253,9 +342,11 @@
                 </thead>
 
                 <tbody id="event-table">
+
                     <tr>
                         <td colspan="5">Loading events...</td>
                     </tr>
+
                 </tbody>
 
             </table>
@@ -264,6 +355,8 @@
 
     </section>
 
+
+    <!-- FOOTER -->
 
     <footer>
         HoneyTrace Security Platform · Deception Network Monitoring
@@ -276,9 +369,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
+
 <!-- DASHBOARD JAVASCRIPT -->
 
-<script src="/static/dashboard.js?v=3"></script>
+<script src="/static/dashboard.js?v=4"></script>
 
 </body>
 </html>
